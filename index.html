@@ -9,43 +9,63 @@
     body {
       margin: 0;
       font-family: system-ui, -apple-system, sans-serif;
-      background: #fff5f8;
-      color: #2b193d;
-      padding: 20px 14px 60px;
+      background: linear-gradient(180deg, #fff5f8 0%, #fef9ff 55%, #f0f9ff 100%);
+      color: #261633;
+      padding: 22px 14px 70px;
+      min-height: 100vh;
     }
     .wrap {
-      max-width: 680px;
+      max-width: 720px;
       margin: 0 auto;
     }
     .card {
       background: #ffffff;
       border: 2px solid #fbcfe8;
-      border-radius: 20px;
-      padding: 20px;
+      border-radius: 22px;
+      padding: 22px;
       margin-bottom: 18px;
-      box-shadow: 0 8px 24px rgba(236, 72, 153, 0.08);
+      box-shadow: 0 10px 28px rgba(219, 39, 119, 0.08);
+    }
+    .hero-banner {
+      background: linear-gradient(135deg, #ffe4e6 0%, #fce7f3 50%, #ede9fe 100%);
+      border-color: #f9a8d4;
+    }
+    .essay-box {
+      background: #fffafb;
+      border-left: 4px solid #ec4899;
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin-top: 14px;
+      color: #3b1d4a;
+    }
+    .essay-box p:last-child {
+      margin-bottom: 0;
     }
     h1, h2, h3 {
       margin: 0 0 10px;
     }
     p {
       margin: 0 0 12px;
-      line-height: 1.5;
+      line-height: 1.6;
     }
     .tabs {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 18px;
+      margin-top: 14px;
     }
     .tab-btn {
       border: 2px solid #f9a8d4;
       background: #ffffff;
       color: #9d174d;
-      padding: 8px 14px;
+      padding: 9px 15px;
       border-radius: 999px;
       font-weight: 700;
       cursor: pointer;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+    .tab-btn:hover {
+      transform: translateY(-1px);
     }
     .tab-btn.active {
       background: #ec4899;
@@ -67,11 +87,14 @@
       font-weight: 700;
       cursor: pointer;
     }
+    button.action:hover {
+      background: #db2777;
+    }
     button.secondary {
       background: #fdf2f8;
       color: #9d174d;
       border: 1px solid #f9a8d4;
-      padding: 8px 12px;
+      padding: 8px 13px;
       border-radius: 10px;
       font-weight: 600;
       cursor: pointer;
@@ -101,10 +124,10 @@
       margin-bottom: 12px;
     }
     .thumbs button {
-      width: 64px;
-      height: 64px;
+      width: 66px;
+      height: 66px;
       padding: 0;
-      border-radius: 10px;
+      border-radius: 12px;
       overflow: hidden;
       border: 3px solid transparent;
       background: #fce7f3;
@@ -129,8 +152,8 @@
     }
     .grid-2 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 14px;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 16px;
       align-items: center;
     }
     .swatch-row {
@@ -140,16 +163,30 @@
       margin-bottom: 12px;
     }
     .swatch {
-      width: 30px;
-      height: 30px;
+      width: 32px;
+      height: 32px;
       border-radius: 50%;
       border: 2px solid #ffffff;
       box-shadow: 0 0 0 2px #fbcfe8;
       cursor: pointer;
     }
+    .meter-bar {
+      width: 100%;
+      height: 14px;
+      background: #fce7f3;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 10px 0 14px;
+    }
+    .meter-fill {
+      height: 100%;
+      width: 65%;
+      background: linear-gradient(90deg, #f472b6, #ec4899);
+      transition: width 0.25s ease;
+    }
     canvas.game-board {
       width: 100%;
-      max-width: 560px;
+      max-width: 620px;
       border-radius: 16px;
       display: block;
       margin: 10px auto;
@@ -160,22 +197,31 @@
 </head>
 <body>
   <div class="wrap">
-    <div class="card">
+    <!-- TOP HEADER + BRIEF ESSAY FOR ADHEERA -->
+    <div class="card hero-banner">
       <h1>Adheera's Happy Place ✨</h1>
-      <p>
-        For my cute little sister—my go-to person, my nonstop gossip partner, and my happy place.
-      </p>
+      <p><strong>A little corner made just for you</strong></p>
+
+      <div class="essay-box">
+        <p>
+          To my cute little sister Adheera, you have a way of turning an ordinary day into something bright just by showing up and talking. Whenever life feels heavy or loud, you are my go-to person—the one who makes me laugh, listens without judgment, and brings effortless joy into the room.
+        </p>
+        <p>
+          I love how you can talk and talk and share every single piece of gossip with full excitement, whether it's about your day, your makeup looks, your fish tank, or your random bursts of sports energy on the basketball court and baseball diamond. Consider this your personal playground whenever you want a smile.
+        </p>
+      </div>
+
       <div class="tabs">
-        <button class="tab-btn" onclick="openTab('home', this)">Memories & Love</button>
-        <button class="tab-btn" onclick="openTab('makeup', this)">Makeup Game</button>
+        <button class="tab-btn active" onclick="openTab('home', this)">Memories & Love</button>
+        <button class="tab-btn" onclick="openTab('makeup', this)">Makeup Studio</button>
         <button class="tab-btn" onclick="openTab('gossip', this)">Gossip Hotline</button>
         <button class="tab-btn" onclick="openTab('fish', this)">Fish Tank</button>
-        <button class="tab-btn active" onclick="openTab('sports', this)">Hoops & Baseball</button>
+        <button class="tab-btn" onclick="openTab('sports', this)">Hoops & Baseball</button>
       </div>
     </div>
 
     <!-- TAB 1: MEMORIES & POLAROID -->
-    <div id="home" class="panel">
+    <div id="home" class="panel active">
       <div class="card">
         <h2>Cute Sister Meter 💕</h2>
         <p id="complimentText">"Officially my #1 favorite human to talk to and hear gossip from!"</p>
@@ -214,7 +260,7 @@
     <div id="makeup" class="panel">
       <div class="card">
         <h2>Adheera's Glam Studio 💄</h2>
-        <p>Pick a lipstick shade, blush color, and sparkle look.</p>
+        <p>Mix lipstick shades, blush tones, winged liner, gloss, and sparkles to style the look.</p>
         <div class="grid-2">
           <div>
             <svg viewBox="0 0 220 240" width="220" height="240" style="display:block;margin:auto;">
@@ -230,25 +276,30 @@
               <path d="M152 111 L159 106" id="rightWing" stroke="#1e1b4b" stroke-width="2.5" stroke-linecap="round" />
               <path d="M110 114 L106 134 L114 134" fill="none" stroke="#d99b84" stroke-width="2.5" stroke-linecap="round" />
               <path id="lipShape" d="M88 158 Q110 148 132 158 Q110 176 88 158 Z" fill="#e11d48" />
+              <ellipse id="lipGloss" cx="110" cy="155" rx="9" ry="3" fill="#ffffff" opacity="0.55" />
               <text id="glitterBadge" x="155" y="65" font-size="20">✨</text>
             </svg>
           </div>
           <div>
-            <h3>Lipstick</h3>
+            <h3>Lipstick Shade</h3>
             <div class="swatch-row">
               <button class="swatch" style="background:#e11d48" onclick="setLip('#e11d48')"></button>
               <button class="swatch" style="background:#db2777" onclick="setLip('#db2777')"></button>
               <button class="swatch" style="background:#f43f5e" onclick="setLip('#f43f5e')"></button>
               <button class="swatch" style="background:#9d174d" onclick="setLip('#9d174d')"></button>
             </div>
-            <h3>Blush</h3>
+            <h3>Blush Tone</h3>
             <div class="swatch-row">
               <button class="swatch" style="background:#fb7185" onclick="setBlush('#fb7185')"></button>
               <button class="swatch" style="background:#f472b6" onclick="setBlush('#f472b6')"></button>
               <button class="swatch" style="background:#fdba74" onclick="setBlush('#fdba74')"></button>
             </div>
-            <button class="secondary" onclick="toggleWing()">Toggle Winged Liner</button>
-            <button class="secondary" onclick="toggleSparkle()">Toggle Sparkles</button>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;">
+              <button class="secondary" onclick="toggleWing()">Toggle Winged Liner</button>
+              <button class="secondary" onclick="toggleGloss()">Toggle Lip Gloss</button>
+              <button class="secondary" onclick="toggleSparkle()">Toggle Sparkles</button>
+            </div>
+            <p id="makeupStatus" style="margin-top:12px;"><strong>Look Status:</strong> Fresh & cute glam ready.</p>
           </div>
         </div>
       </div>
@@ -257,25 +308,30 @@
     <!-- TAB 3: GOSSIP HOTLINE -->
     <div id="gossip" class="panel">
       <div class="card">
-        <h2>24/7 Gossip & Chatterbox Pass ☕</h2>
-        <p>Tap to generate a fresh gossip pass whenever you have stories to tell.</p>
+        <h2>24/7 Gossip & Chatterbox Hotline ☕</h2>
+        <p>Pump up the chatterbox meter whenever you have fresh stories to spill.</p>
+        <div class="meter-bar">
+          <div id="gossipBar" class="meter-fill"></div>
+        </div>
+        <p><strong>Chatter Level:</strong> <span id="gossipLevel">65%</span></p>
         <p id="gossipPass"><strong>VIP Pass:</strong> Unlimited talking time + zero interruptions from Bhai.</p>
-        <button class="action" onclick="newGossipPass()">Generate New Gossip Pass</button>
+        <button class="action" onclick="boostGossip()">Spill More Tea (+15%) 💬</button>
+        <button class="secondary" onclick="newGossipPass()">New Listening Pass</button>
       </div>
     </div>
 
     <!-- TAB 4: FISH TANK -->
     <div id="fish" class="panel">
       <div class="card">
-        <h2>Adheera's Fish Tank 🐠</h2>
-        <p>Tap or click inside the tank to drop food for the fish.</p>
-        <canvas id="fishCanvas" class="game-board" style="background:#e0f2fe;" width="560" height="250"></canvas>
+        <h2>Adheera's Pocket Fish Tank 🐠</h2>
+        <p>Tap anywhere inside the tank to drop food pellets and watch the fish swim over.</p>
+        <canvas id="fishCanvas" class="game-board" style="background:#e0f2fe;" width="620" height="260"></canvas>
         <button class="secondary" onclick="addFish()">Add Another Fish +</button>
       </div>
     </div>
 
     <!-- TAB 5: BASKETBALL & BASEBALL -->
-    <div id="sports" class="panel active">
+    <div id="sports" class="panel">
       <div class="card">
         <h2>Basketball Hoop & Indian Baseball Arcade 🏀⚾</h2>
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
@@ -284,10 +340,10 @@
           <button class="secondary" onclick="resetSportScore()">Reset Score</button>
         </div>
         <p id="sportInstructions">
-          <strong>Basketball:</strong> Click or tap anywhere on the court to aim and shoot toward the hoop & net!
+          <strong>Basketball:</strong> Click or tap anywhere on the court to launch the ball toward the hoop & net!
         </p>
-        <p><strong>Score:</strong> <span id="sportsScore">0</span> &nbsp;|&nbsp; <span id="sportsMsg">Aim for the net!</span></p>
-        <canvas id="sportsCanvas" class="game-board" style="background:#fff7ed;" width="560" height="310"></canvas>
+        <p><strong>Score:</strong> <span id="sportsScore">0</span> &nbsp;|&nbsp; <span id="sportsMsg">Tap the court to shoot!</span></p>
+        <canvas id="sportsCanvas" class="game-board" style="background:#fff7ed;" width="620" height="310"></canvas>
       </div>
     </div>
   </div>
@@ -353,11 +409,13 @@
 
     function setLip(color) {
       document.getElementById('lipShape').setAttribute('fill', color);
+      document.getElementById('makeupStatus').innerHTML = '<strong>Look Status:</strong> Lipstick shade updated!';
     }
 
     function setBlush(color) {
       document.getElementById('leftBlush').setAttribute('fill', color);
       document.getElementById('rightBlush').setAttribute('fill', color);
+      document.getElementById('makeupStatus').innerHTML = '<strong>Look Status:</strong> Rosy cheek blush applied!';
     }
 
     let wingOn = true;
@@ -366,12 +424,31 @@
       const op = wingOn ? '1' : '0';
       document.getElementById('leftWing').setAttribute('opacity', op);
       document.getElementById('rightWing').setAttribute('opacity', op);
+      document.getElementById('makeupStatus').innerHTML =
+        '<strong>Look Status:</strong> Winged liner ' + (wingOn ? 'ON' : 'OFF') + '.';
+    }
+
+    let glossOn = true;
+    function toggleGloss() {
+      glossOn = !glossOn;
+      document.getElementById('lipGloss').setAttribute('opacity', glossOn ? '0.55' : '0');
+      document.getElementById('makeupStatus').innerHTML =
+        '<strong>Look Status:</strong> Lip gloss shine ' + (glossOn ? 'ON' : 'OFF') + '.';
     }
 
     let sparkleOn = true;
     function toggleSparkle() {
       sparkleOn = !sparkleOn;
       document.getElementById('glitterBadge').setAttribute('opacity', sparkleOn ? '1' : '0');
+      document.getElementById('makeupStatus').innerHTML =
+        '<strong>Look Status:</strong> Sparkles ' + (sparkleOn ? 'ON' : 'OFF') + '.';
+    }
+
+    let chatterPct = 65;
+    function boostGossip() {
+      chatterPct = chatterPct >= 100 ? 40 : Math.min(100, chatterPct + 15);
+      document.getElementById('gossipBar').style.width = chatterPct + '%';
+      document.getElementById('gossipLevel').textContent = chatterPct + '%';
     }
 
     const passes = [
@@ -390,8 +467,8 @@
     const fishCtx = fishCanvas.getContext('2d');
     const colors = ['#fb7185', '#f59e0b', '#38bdf8', '#a855f7'];
     let fishes = [
-      { x: 120, y: 90, vx: 1.4, color: colors[0] },
-      { x: 300, y: 150, vx: -1.2, color: colors[1] }
+      { x: 130, y: 95, vx: 1.4, color: colors[0] },
+      { x: 330, y: 155, vx: -1.2, color: colors[1] }
     ];
     let foods = [];
 
@@ -404,8 +481,8 @@
 
     function addFish() {
       fishes.push({
-        x: 60 + Math.random() * 420,
-        y: 40 + Math.random() * 170,
+        x: 60 + Math.random() * 480,
+        y: 40 + Math.random() * 180,
         vx: (Math.random() > 0.5 ? 1 : -1) * (1 + Math.random()),
         color: colors[fishes.length % colors.length]
       });
@@ -467,244 +544,3 @@
     let sportMode = 'hoops';
     let score = 0;
     let netShake = 0;
-
-    // Basketball state
-    const hoop = { x: 435, y: 112, rimWidth: 62 };
-    let ball = { x: 95, y: 250, vx: 0, vy: 0, flying: false, scoredThisShot: false };
-
-    // Baseball state
-    let pitch = { x: 470, y: 175, vx: -5.2, active: true, hit: false, hvx: 0, hvy: 0 };
-    let swingTimer = 0;
-
-    function setSportMode(mode) {
-      sportMode = mode;
-      document.getElementById('modeHoopsBtn').className = mode === 'hoops' ? 'action' : 'secondary';
-      document.getElementById('modeBaseballBtn').className = mode === 'baseball' ? 'action' : 'secondary';
-      if (mode === 'hoops') {
-        sCanvas.style.background = '#fff7ed';
-        document.getElementById('sportInstructions').innerHTML =
-          '<strong>Basketball:</strong> Click or tap anywhere on the court to launch the ball toward the hoop & net!';
-        document.getElementById('sportsMsg').textContent = 'Tap the court to shoot!';
-        resetBall();
-      } else {
-        sCanvas.style.background = '#f0fdf4';
-        document.getElementById('sportInstructions').innerHTML =
-          '<strong>Indian Baseball:</strong> Click or tap when the pitch reaches the strike zone to swing for a home run!';
-        document.getElementById('sportsMsg').textContent = 'Watch the pitch and tap to swing!';
-        resetPitch();
-      }
-    }
-
-    function resetSportScore() {
-      score = 0;
-      document.getElementById('sportsScore').textContent = '0';
-      document.getElementById('sportsMsg').textContent = 'Score reset—play again!';
-    }
-
-    function resetBall() {
-      ball = { x: 95, y: 250, vx: 0, vy: 0, flying: false, scoredThisShot: false };
-    }
-
-    function resetPitch() {
-      pitch = { x: 495, y: 175, vx: -5.4, active: true, hit: false, hvx: 0, hvy: 0 };
-    }
-
-    sCanvas.addEventListener('click', (e) => {
-      const rect = sCanvas.getBoundingClientRect();
-      const clickX = ((e.clientX - rect.left) / rect.width) * sCanvas.width;
-      const clickY = ((e.clientY - rect.top) / rect.height) * sCanvas.height;
-
-      if (sportMode === 'hoops') {
-        if (!ball.flying) {
-          const dx = Math.max(120, Math.min(460, clickX - ball.x + 250));
-          const dy = clickY - ball.y;
-          ball.vx = dx / 44;
-          ball.vy = Math.min(-6.5, dy / 36 - 5.2);
-          ball.flying = true;
-          ball.scoredThisShot = false;
-        }
-      } else {
-        swingTimer = 12;
-        if (pitch.active && !pitch.hit && pitch.x >= 75 && pitch.x <= 165) {
-          pitch.hit = true;
-          pitch.hvx = 8.5;
-          pitch.hvy = -6.8;
-          score += 4;
-          document.getElementById('sportsScore').textContent = score;
-          document.getElementById('sportsMsg').textContent = 'CRACK! Home Run by Adheera (+4)!';
-        } else if (!pitch.hit) {
-          document.getElementById('sportsMsg').textContent = 'Swing! Time it near the plate on the left!';
-        }
-      }
-    });
-
-    function drawHoopAndNet() {
-      const sway = Math.sin(netShake) * 4;
-      if (netShake > 0) netShake -= 0.35;
-
-      // Backboard pole & board
-      sCtx.fillStyle = '#64748b';
-      sCtx.fillRect(hoop.x + 42, hoop.y - 52, 8, 195);
-      sCtx.fillStyle = '#ffffff';
-      sCtx.strokeStyle = '#ea580c';
-      sCtx.lineWidth = 3;
-      sCtx.fillRect(hoop.x + 28, hoop.y - 56, 14, 72);
-      sCtx.strokeRect(hoop.x + 28, hoop.y - 56, 14, 72);
-
-      // Net mesh lines
-      sCtx.strokeStyle = '#94a3b8';
-      sCtx.lineWidth = 1.6;
-      const leftRim = hoop.x - hoop.rimWidth / 2;
-      const rightRim = hoop.x + hoop.rimWidth / 2;
-      const netBottomY = hoop.y + 42;
-      for (let i = 0; i <= 6; i++) {
-        const topX = leftRim + (i / 6) * hoop.rimWidth;
-        const botX = leftRim + 8 + (i / 6) * (hoop.rimWidth - 16) + sway;
-        sCtx.beginPath();
-        sCtx.moveTo(topX, hoop.y);
-        sCtx.lineTo(botX, netBottomY);
-        sCtx.stroke();
-      }
-      // Horizontal net rings
-      [0.35, 0.7, 1].forEach(t => {
-        const y = hoop.y + t * 42;
-        const x1 = leftRim + t * 8 + sway * t;
-        const x2 = rightRim - t * 8 + sway * t;
-        sCtx.beginPath();
-        sCtx.moveTo(x1, y);
-        sCtx.lineTo(x2, y);
-        sCtx.stroke();
-      });
-
-      // Orange Rim
-      sCtx.strokeStyle = '#f97316';
-      sCtx.lineWidth = 5;
-      sCtx.beginPath();
-      sCtx.moveTo(leftRim, hoop.y);
-      sCtx.lineTo(rightRim, hoop.y);
-      sCtx.stroke();
-    }
-
-    function drawBasketballGame() {
-      sCtx.clearRect(0, 0, sCanvas.width, sCanvas.height);
-
-      // Court floor
-      sCtx.fillStyle = '#fed7aa';
-      sCtx.fillRect(0, sCanvas.height - 42, sCanvas.width, 42);
-
-      drawHoopAndNet();
-
-      if (ball.flying) {
-        ball.x += ball.vx;
-        ball.y += ball.vy;
-        ball.vy += 0.28;
-
-        // Check swish through rim
-        if (
-          !ball.scoredThisShot &&
-          ball.vy > 0 &&
-          Math.abs(ball.x - hoop.x) < hoop.rimWidth * 0.45 &&
-          Math.abs(ball.y - (hoop.y + 8)) < 14
-        ) {
-          ball.scoredThisShot = true;
-          netShake = 3.2;
-          score += 3;
-          document.getElementById('sportsScore').textContent = score;
-          document.getElementById('sportsMsg').textContent = 'SWISH! Nothing but net (+3)!';
-        }
-
-        if (ball.y > sCanvas.height + 25 || ball.x > sCanvas.width + 30) {
-          if (!ball.scoredThisShot) {
-            document.getElementById('sportsMsg').textContent = 'Off the rim! Tap to try another shot.';
-          }
-          resetBall();
-        }
-      }
-
-      // Basketball
-      sCtx.fillStyle = '#ea580c';
-      sCtx.beginPath();
-      sCtx.arc(ball.x, ball.y, 13, 0, Math.PI * 2);
-      sCtx.fill();
-      sCtx.strokeStyle = '#431407';
-      sCtx.lineWidth = 1.5;
-      sCtx.stroke();
-      sCtx.beginPath();
-      sCtx.moveTo(ball.x - 13, ball.y);
-      sCtx.lineTo(ball.x + 13, ball.y);
-      sCtx.moveTo(ball.x, ball.y - 13);
-      sCtx.lineTo(ball.x, ball.y + 13);
-      sCtx.stroke();
-    }
-
-    function drawBaseballGame() {
-      sCtx.clearRect(0, 0, sCanvas.width, sCanvas.height);
-
-      // Grass & dirt diamond
-      sCtx.fillStyle = '#dcfce7';
-      sCtx.fillRect(0, 0, sCanvas.width, sCanvas.height);
-      sCtx.fillStyle = '#fef3c7';
-      sCtx.fillRect(0, sCanvas.height - 55, sCanvas.width, 55);
-
-      // Strike zone marker
-      sCtx.strokeStyle = 'rgba(22, 163, 74, 0.5)';
-      sCtx.setLineDash([5, 5]);
-      sCtx.strokeRect(85, 145, 70, 60);
-      sCtx.setLineDash([]);
-
-      // Batter & bat
-      sCtx.fillStyle = '#1e293b';
-      sCtx.beginPath();
-      sCtx.arc(105, 135, 12, 0, Math.PI * 2);
-      sCtx.fill();
-      sCtx.fillRect(97, 148, 16, 42);
-
-      sCtx.save();
-      sCtx.translate(115, 158);
-      sCtx.rotate(swingTimer > 0 ? -0.9 : 0.35);
-      if (swingTimer > 0) swingTimer--;
-      sCtx.strokeStyle = '#92400e';
-      sCtx.lineWidth = 6;
-      sCtx.beginPath();
-      sCtx.moveTo(0, 0);
-      sCtx.lineTo(36, -16);
-      sCtx.stroke();
-      sCtx.restore();
-
-      // Baseball movement
-      if (!pitch.hit) {
-        pitch.x += pitch.vx;
-        if (pitch.x < 35) {
-          document.getElementById('sportsMsg').textContent = 'Ball passed! Tap near the strike zone to hit.';
-          resetPitch();
-        }
-      } else {
-        pitch.x += pitch.hvx;
-        pitch.y += pitch.hvy;
-        pitch.hvy += 0.14;
-        if (pitch.x > sCanvas.width + 20 || pitch.y > sCanvas.height) {
-          resetPitch();
-        }
-      }
-
-      sCtx.fillStyle = '#ffffff';
-      sCtx.strokeStyle = '#dc2626';
-      sCtx.lineWidth = 2;
-      sCtx.beginPath();
-      sCtx.arc(pitch.x, pitch.y, 9, 0, Math.PI * 2);
-      sCtx.fill();
-      sCtx.stroke();
-    }
-
-    function sportsLoop() {
-      if (sportMode === 'hoops') {
-        drawBasketballGame();
-      } else {
-        drawBaseballGame();
-      }
-      requestAnimationFrame(sportsLoop);
-    }
-    sportsLoop();
-  </script>
-</body>
-</html>
